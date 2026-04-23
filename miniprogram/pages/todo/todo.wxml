@@ -1,0 +1,121 @@
+<!--todo.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">待办事项</view>
+    <view class="stats">
+      <text class="done-count">{{doneCount}}</text>
+      <text class="total">/{{totalCount}}</text>
+    </view>
+  </view>
+
+  <view class="progress-bar">
+    <view class="progress" style="width: {{progress}}%"></view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部</view>
+    <view class="tab {{currentTab === 'todo' ? 'active' : ''}}" data-tab="todo" bindtap="switchTab">待完成</view>
+    <view class="tab {{currentTab === 'done' ? 'active' : ''}}" data-tab="done" bindtap="switchTab">已完成</view>
+  </view>
+
+  <view class="todo-list" wx:if="{{filteredList.length > 0}}">
+    <view 
+      class="todo-item {{item.done ? 'done' : ''}}" 
+      wx:for="{{filteredList}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="toggleTodo"
+    >
+      <view class="checkbox {{item.done ? 'checked' : ''}}">
+        <text wx:if="{{item.done}}">✓</text>
+      </view>
+      <view class="todo-content">
+        <view class="todo-title">{{item.title}}</view>
+        <view class="todo-meta">
+          <text class="category" style="background: {{item.categoryColor}}">{{item.categoryName}}</text>
+          <text class="date" wx:if="{{item.dueDate}}">{{item.dueDate}}</text>
+        </view>
+      </view>
+      <view class="priority priority-{{item.priority}}"></view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">📝</text>
+    <text>没有待办事项</text>
+    <text class="empty-tip">点击下方添加按钮</text>
+  </view>
+
+  <view class="fab" bindtap="showAddModal">+</view>
+
+  <view class="modal {{showModal ? 'show' : ''}}" wx:if="{{showModal}}">
+    <view class="modal-mask" bindtap="hideModal"></view>
+    <view class="modal-content">
+      <view class="modal-title">添加待办</view>
+      
+      <input 
+        class="modal-input" 
+        placeholder="输入待办事项" 
+        value="{{newTodo.title}}"
+        bindinput="onTitleInput"
+      />
+      
+      <view class="form-item">
+        <view class="label">分类</view>
+        <view class="category-list">
+          <view 
+            class="category-btn {{newTodo.category === key ? 'active' : ''}}"
+            wx:for="{{categories}}"
+            wx:for-index="key"
+            data-category="{{key}}"
+            bindtap="selectCategory"
+            style="border-color: {{item.color}}; color: {{newTodo.category === key ? item.color : '#666'}}"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">优先级</view>
+        <view class="priority-list">
+          <view 
+            class="priority-btn {{newTodo.priority === 1 ? 'active high' : ''}}"
+            data-priority="1"
+            bindtap="selectPriority"
+          >
+            高
+          </view>
+          <view 
+            class="priority-btn {{newTodo.priority === 2 ? 'active medium' : ''}}"
+            data-priority="2"
+            bindtap="selectPriority"
+          >
+            中
+          </view>
+          <view 
+            class="priority-btn {{newTodo.priority === 3 ? 'active low' : ''}}"
+            data-priority="3"
+            bindtap="selectPriority"
+          >
+            低
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">截止日期</view>
+        <picker mode="date" value="{{newTodo.dueDate}}" bindchange="onDateChange">
+          <view class="date-picker {{newTodo.dueDate ? '' : 'placeholder'}}">
+            {{newTodo.dueDate || '选择日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="modal-actions">
+        <view class="cancel" bindtap="hideModal">取消</view>
+        <view class="confirm" bindtap="addTodo">添加</view>
+      </view>
+    </view>
+  </view>
+</view>

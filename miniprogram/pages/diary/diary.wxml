@@ -1,0 +1,42 @@
+<!--diary.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">我的日记</view>
+    <view class="add-btn" bindtap="addDiary">+ 新建</view>
+  </view>
+
+  <view class="filter-tabs">
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="switchTab">全部</view>
+    <view class="tab {{currentTab === 'today' ? 'active' : ''}}" data-tab="today" bindtap="switchTab">今天</view>
+    <view class="tab {{currentTab === 'week' ? 'active' : ''}}" data-tab="week" bindtap="switchTab">本周</view>
+  </view>
+
+  <view class="diary-list" wx:if="{{diaryList.length > 0}}">
+    <view class="diary-card" wx:for="{{diaryList}}" wx:key="id" data-id="{{item.id}}" bindtap="viewDiary">
+      <view class="diary-header">
+        <view class="diary-date">
+          <text class="day">{{item.day}}</text>
+          <text class="month">{{item.month}}月</text>
+        </view>
+        <view class="diary-mood">{{item.moodIcon}}</view>
+      </view>
+      <view class="diary-title">{{item.title}}</view>
+      <view class="diary-preview">{{item.content}}</view>
+      <view class="diary-footer">
+        <view class="weather-tag" wx:if="{{item.weather}}">
+          <text>{{item.weatherIcon}}</text>
+          <text>{{item.weather}}</text>
+        </view>
+        <view class="diary-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">📔</text>
+    <text>还没有日记</text>
+    <text class="empty-tip">点击右上角"+"开始记录</text>
+  </view>
+</view>
+
+<view class="fab" bindtap="addDiary">+</view>

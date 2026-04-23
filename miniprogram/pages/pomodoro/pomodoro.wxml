@@ -1,0 +1,71 @@
+<!--pomodoro.wxml-->
+<view class="container">
+  <view class="timer-section">
+    <view class="timer-ring">
+      <view class="timer-progress" style="stroke-dashoffset: {{progress}}"></view>
+      <view class="timer-content">
+        <view class="timer-mode">{{modeText}}</view>
+        <view class="timer-time">{{displayTime}}</view>
+        <view class="session-info">第 {{currentSession}}/{{totalSessions}} 个番茄</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="control-buttons">
+    <view class="btn-reset" bindtap="resetTimer" wx:if="{{isRunning || timeLeft !== defaultTime}}">重置</view>
+    <view class="btn-main {{isRunning ? 'running' : ''}}" bindtap="toggleTimer">
+      <text>{{isRunning ? '暂停' : (timeLeft < defaultTime ? '继续' : '开始')}}</text>
+    </view>
+    <view class="btn-skip" bindtap="skipTimer" wx:if="{{isRunning || timeLeft !== defaultTime}}">跳过</view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">设置</view>
+    <view class="setting-item">
+      <text>工作时长</text>
+      <view class="setting-controls">
+        <view class="setting-btn" bindtap="adjustWorkTime" data-type="minus">-</view>
+        <text class="setting-value">{{workMinutes}} 分钟</text>
+        <view class="setting-btn" bindtap="adjustWorkTime" data-type="plus">+</view>
+      </view>
+    </view>
+    <view class="setting-item">
+      <text>休息时长</text>
+      <view class="setting-controls">
+        <view class="setting-btn" bindtap="adjustBreakTime" data-type="minus">-</view>
+        <text class="setting-value">{{breakMinutes}} 分钟</text>
+        <view class="setting-btn" bindtap="adjustBreakTime" data-type="plus">+</view>
+      </view>
+    </view>
+    <view class="setting-item">
+      <text>每日目标</text>
+      <view class="setting-controls">
+        <view class="setting-btn" bindtap="adjustDailyTarget" data-type="minus">-</view>
+        <text class="setting-value">{{dailyTarget}} 个</text>
+        <view class="setting-btn" bindtap="adjustDailyTarget" data-type="plus">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="section-title">今日统计</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-value">{{stats.completedSessions}}</view>
+        <view class="stat-label">完成番茄</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{stats.totalMinutes}}</view>
+        <view class="stat-label">专注分钟</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{stats.completedSessions >= dailyTarget ? '✅' : '⏳'}}</view>
+        <view class="stat-label">目标进度</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip-section" wx:if="{{showTip}}">
+    <text>{{tipText}}</text>
+  </view>
+</view>

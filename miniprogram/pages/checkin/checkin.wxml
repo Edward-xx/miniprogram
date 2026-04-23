@@ -1,0 +1,88 @@
+<!--checkin.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">每日打卡</view>
+    <view class="streak-info">
+      <text class="streak-icon">🔥</text>
+      <text class="streak-count">{{streakDays}}</text>
+      <text class="streak-label">天连续</text>
+    </view>
+  </view>
+
+  <view class="calendar-section">
+    <view class="calendar-header">
+      <view class="month-nav" bindtap="prevMonth">‹</view>
+      <view class="month-title">{{currentYear}}年{{currentMonth}}月</view>
+      <view class="month-nav" bindtap="nextMonth">›</view>
+    </view>
+    <view class="weekdays">
+      <view class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="calendar-days">
+      <view 
+        class="calendar-day {{day.status}}"
+        wx:for="{{calendarDays}}"
+        wx:key="date"
+      >
+        <text class="day-number">{{day.day}}</text>
+        <text class="day-check" wx:if="{{day.status === 'checked'}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="checkin-section">
+    <view class="checkin-card {{todayChecked ? 'checked' : ''}}" bindtap="doCheckin">
+      <view class="checkin-content">
+        <text class="checkin-icon">{{todayChecked ? '✅' : '📅'}}</text>
+        <text class="checkin-text">{{todayChecked ? '今日已打卡' : '点击打卡'}}</text>
+      </view>
+      <view class="checkin-time" wx:if="{{todayChecked && checkinData.todayTime}}">
+        {{checkinData.todayTime}}
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="section-title">打卡统计</view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-value">{{totalDays}}</view>
+        <view class="stat-label">总打卡天数</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{currentMonthDays}}</view>
+        <view class="stat-label">本月打卡</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{streakDays}}</view>
+        <view class="stat-label">最长连续</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{checkRate}}%</view>
+        <view class="stat-label">本月出勤率</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="habits-section">
+    <view class="section-title">习惯打卡</view>
+    <view class="habits-list">
+      <view class="habit-item" wx:for="{{habits}}" wx:key="id">
+        <view class="habit-info">
+          <text class="habit-icon">{{item.icon}}</text>
+          <text class="habit-name">{{item.name}}</text>
+        </view>
+        <view 
+          class="habit-check {{item.checked ? 'checked' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleHabit"
+        >
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+      </view>
+    </view>
+    <view class="add-habit" bindtap="showAddHabit">
+      + 添加习惯
+    </view>
+  </view>
+</view>

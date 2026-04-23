@@ -1,0 +1,70 @@
+<!--detail.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="back" bindtap="goBack">←</view>
+    <view class="title">{{isNew ? '写日记' : '编辑日记'}}</view>
+    <view class="save" bindtap="saveDiary">保存</view>
+  </view>
+
+  <view class="form">
+    <input 
+      class="title-input" 
+      placeholder="标题" 
+      value="{{diary.title}}" 
+      bindinput="onTitleInput"
+    />
+
+    <textarea 
+      class="content-input" 
+      placeholder="记录今天发生了什么..." 
+      value="{{diary.content}}"
+      bindinput="onContentInput"
+      auto-height
+    />
+
+    <view class="section">
+      <view class="section-title">今天心情</view>
+      <view class="mood-grid">
+        <view 
+          class="mood-item {{diary.mood === key ? 'active' : ''}}" 
+          wx:for="{{moods}}" 
+          wx:for-item="icon" 
+          wx:for-index="key"
+          data-mood="{{key}}"
+          bindtap="selectMood"
+        >
+          <text class="mood-icon">{{icon}}</text>
+          <text class="mood-label">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">天气</view>
+      <view class="weather-grid">
+        <view 
+          class="weather-item {{diary.weather === key ? 'active' : ''}}" 
+          wx:for="{{weathers}}" 
+          wx:for-item="icon" 
+          wx:for-index="key"
+          data-weather="{{key}}"
+          bindtap="selectWeather"
+        >
+          <text class="weather-icon">{{icon}}</text>
+          <text class="weather-label">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">添加图片</view>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{diary.images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="delete-btn" data-index="{{index}}" bindtap="deleteImage">×</view>
+        </view>
+        <view class="add-image" bindtap="chooseImage">+</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,76 @@
+<!--draw.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">幸运抽奖</view>
+    <view class="subtitle">惊喜等待着你</view>
+  </view>
+
+  <view class="wheel-section">
+    <view class="wheel-container">
+      <view class="wheel" style="transform: rotate({{currentRotation}}deg)">
+        <view 
+          class="wheel-item"
+          wx:for="{{items}}"
+          wx:key="index"
+          style="transform: rotate({{index * 360 / items.length}}deg) skewY({{90 - 360 / items.length}}deg)"
+        >
+          <view class="item-content" style="background: {{item.color}}">
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="wheel-pointer" bindtap="startDraw">
+        <text>{{isDrawing ? '抽奖中...' : '开始'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-section" wx:if="{{showResult}}">
+    <view class="result-title">🎉 恭喜获得</view>
+    <view class="result-value">{{resultItem.name}}</view>
+    <view class="result-confirm" bindtap="confirmResult">确定</view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">抽奖设置</view>
+    <view class="items-list">
+      <view class="item-row" wx:for="{{items}}" wx:key="index">
+        <input 
+          class="item-input" 
+          value="{{item.name}}" 
+          data-index="{{index}}"
+          bindinput="editItem"
+          placeholder="奖项名称"
+        />
+        <view class="color-picker">
+          <view 
+            class="color-option {{item.color === color ? 'active' : ''}}"
+            wx:for="{{colors}}"
+            wx:for-item="color"
+            style="background: {{color}}"
+            data-color="{{color}}"
+            data-index="{{index}}"
+            bindtap="selectColor"
+          ></view>
+        </view>
+        <view class="delete-btn" data-index="{{index}}" bindtap="deleteItem" wx:if="{{items.length > 2}}">×</view>
+      </view>
+    </view>
+    <view class="add-item" bindtap="addItem" wx:if="{{items.length < 12}}">
+      + 添加奖项
+    </view>
+  </view>
+
+  <view class="history-section">
+    <view class="section-title">抽奖记录</view>
+    <view class="history-list" wx:if="{{history.length > 0}}">
+      <view class="history-item" wx:for="{{history}}" wx:key="index">
+        <text class="history-item-name">{{item.name}}</text>
+        <text class="history-item-time">{{item.time}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <text>暂无记录</text>
+    </view>
+  </view>
+</view>
